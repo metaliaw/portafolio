@@ -4,4 +4,4 @@ Analista QA en banca y finanzas: pruebas de API con Karate, carga con k6, E2E co
 
 **Ver en vivo:** https://metaliaw.github.io/portafolio/
 
-Sitio estático (HTML, CSS y JS sin build), publicado en GitHub Pages desde la rama main.
+Sitio estático (HTML, CSS y JS sin build), publicado con GitHub Actions en GitHub Pages.
