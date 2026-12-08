@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio QA Sophie</title>
+<meta name="claude:search" content="Página personal de presentación de una analista QA del sector bancario: un saludo, su experiencia, qué hace, y portafolio de pruebas de API con Karate y JUnit 5, con un caso de certificación Open Banking, y de CI/CD en dos proyectos, un buscador web en Go, Python y React y un juego en Godot, con sus pipelines de pruebas automatizadas y reportes JUnit. Una gata naranja en pixel art con una carta en las patas hace de mascota y celebra cuando la tocas. Incluye cómo automatiza pruebas con herramientas de IA y se puede leer en español o en inglés con un selector ES / EN. Tiene un botón para elegir modo oscuro o claro y el estilo pastel de MUCHI, rosa y lavanda con paneles redondeados, y un plano de metro: cada proyecto es una línea y cada etapa del pipeline una estación. Incluye tablas de pruebas por capa y decisiones de calidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a QA portfolio, precise and confident
+   IDEA a metro map: each project is a line, each pipeline stage a station
+   PICTURE two coloured lines running push → tests → JUnit → report → deploy
+   COLOUR white / near-black ground, red MUCHI line, blue Meowtillery line, amber for JUnit
+   TYPE Figtree 800 + Figtree
+   LAYOUT title across the top, map full width beneath, then one band per project; phone stacks */
+/* Paleta de MUCHI: papel rosado, tinta ciruela, acento rosa y peri; de noche, ciruela oscuro */
+:root{color-scheme:dark;--bg:#1D181F;--ink:#F3E6EF;--mute:#B7A4B3;--rule:#4C3547;--panel:#2A2230;--red:#E0729B;--blue:#93A6DC;--amber:#F0D68B;--green:#E0729B;--fail:#ff7a7a;--violet:#C3A3EC;--on:#1D181F;--grad:linear-gradient(115deg,#FFA3C4,#E3A3D9 45%,#A9B4FF)}
+html:root[data-mode=light]{color-scheme:light;--bg:#FDEEF5;--ink:#5E4A58;--mute:#86727F;--rule:#FDC9DA;--panel:#FFFFFF;--red:#D45F8B;--blue:#5F75B8;--amber:#B8860B;--green:#C9567F;--fail:#c62828;--violet:#9466C9;--on:#FFFFFF}
+html:root[data-mode=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+::selection{background:#FDBFD3;color:#5E4A58}
+.sky{background:var(--grad);color:#fff;padding:22px max(5vw,16px);border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em}
+.sky small{font-weight:600;font-size:15px;opacity:.95;margin-left:auto}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+.mode{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.mode:hover{background:rgba(255,255,255,.38)}
+.mode:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mode i{font-style:normal;font-size:18px;line-height:1}
+.langs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6)}
+.lang{all:unset;cursor:pointer;min-width:40px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;color:#fff;font-weight:800;font-size:14px}
+.lang[aria-pressed="true"]{background:#fff;color:#C9567F}
+.lang:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sky{flex-wrap:wrap}
+@media(max-width:600px){.sky small{display:none}.sky .mode{margin-left:auto}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+.proj,.junit{background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 88%,#93A6DC),var(--panel) 55%);border:2px solid var(--rule);border-radius:28px;margin:20px max(3vw,12px);box-shadow:0 6px 20px rgba(110,90,104,.14)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+a{color:inherit;text-underline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;padding-bottom:16px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fg b{color:var(--green);display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fg span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:340px}
+.kfig{grid-template-columns:repeat(auto-fit,minmax(10em,1fr));margin:20px 0 8px}
+.kflow div{border-left-color:var(--violet)}
+.win{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:99px;background:var(--grad);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.tags{margin-top:20px;color:var(--mute);font-weight:700;font-size:15px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:700 14px Nunito,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:28px;height:6px;border-radius:3px;vertical-align:middle;margin-right:8px}
+.proj{border-top:8px solid var(--c)}
+.fg{background:var(--bg);border:2px solid var(--rule);border-radius:18px;padding:12px 14px}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.pill{display:inline-block;background:var(--c);color:var(--on);font-weight:800;font-size:14px;padding:2px 10px;border-radius:99px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--rule);background:var(--panel)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 3px 12px rgba(224,114,155,.35)}
+.btn:hover{background:var(--panel);color:var(--ink)}
+.btn.pri:hover{background:var(--grad);color:#fff;filter:brightness(1.06)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+h1 .role{display:block;color:var(--mute);font-size:.62em;letter-spacing:-.01em;margin-top:8px}
+.side{display:grid;gap:12px;justify-items:start}
+.pet{all:unset;cursor:pointer;display:flex;align-items:flex-end;gap:4px;min-height:44px;border-radius:12px}
+.pet:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.cat{order:-1;flex:none;width:clamp(104px,12vw,150px);aspect-ratio:1586/1984*5;aspect-ratio:198.25/198.4;background:url(muchi/sofi-sheet.png) 0 0/800% 500% no-repeat;image-rendering:pixelated;animation:cat 2.08s steps(8) infinite}
+.cat[data-row="0"]{background-position-y:0%}
+.cat[data-row="2"]{background-position-y:50%;animation-duration:.8s}
+@keyframes cat{from{background-position-x:0%}to{background-position-x:114.2857%}}
+@media(prefers-reduced-motion:reduce){.cat{animation:none}}
+.bubble{position:relative;align-self:center;background:var(--panel);border:2px solid var(--rule);border-radius:18px;padding:8px 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--rule);border-left:0}
+.pet.ok .bubble{border-color:var(--green);color:var(--green)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+ul.dec{margin:0;padding:0;list-style:none}
+ul.dec li{padding:12px 0 12px 22px;border-bottom:1px solid var(--rule);position:relative}
+ul.dec li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;border-radius:50%;border:3px solid var(--c)}
+.junit{background:var(--panel)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:16px;margin-top:16px}
+.flow div{border-left:4px solid var(--amber);padding:4px 0 4px 12px}
+.flow b{display:block}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+.cvbtn{display:none!important;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}html.cv-on[lang=es] .cvbtn.i-es,html.cv-on[lang=en] .cvbtn.i-en{display:inline-flex!important}
+html[lang=es] .i-en,html[lang=en] .i-es{display:none}
+.star{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0}
+.star div{background:var(--bg);border:2px solid var(--rule);border-radius:18px;padding:14px 16px}
+.star b{display:block;color:var(--c);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.bug{background:var(--bg);border:2px solid var(--rule);border-radius:18px;padding:18px 20px;margin-top:16px}
+.bug .id{font-family:ui-monospace,monospace;color:var(--mute);font-size:14px}
+.bug h3{margin:4px 0 12px}
+.bug dl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:8px 16px;margin:0 0 12px}
+.bug dt{font-weight:800;color:var(--mute)}
+.bug dd{margin:0}
+.bug ol{margin:0;padding-left:1.3em}
+.sev{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:800;font-size:14px;border:2px solid var(--amber);color:var(--amber)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:12px 0}
+.cmp div{border-left:4px solid var(--green);padding:4px 0 4px 12px}.cmp div+div{border-color:var(--red)}
+@media(max-width:760px){.star,.cmp,.bug dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style>
+</head>
+<body>
+<div class="sky">Sophie · QA<small>Pruebas, CI/CD y APIs</small><button class="mode" id="mode" type="button" aria-pressed="true"><i id="modeIcon">☾</i><span id="modeText">Modo oscuro</span></button><span class="langs" role="group" aria-label="Idioma / Language"><button type="button" class="lang" data-lang="es" aria-pressed="true">ES</button><button type="button" class="lang" data-lang="en" aria-pressed="false">EN</button></span></div>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Hola, soy Sophie.<span class="role">Hago QA y automatización de pruebas.</span></h1>
+      <p class="lead">Analista QA en el sector bancario y financiero. Automatizo pruebas de API, de punta a punta y de carga, y sigo cada hallazgo hasta su cierre.</p>
+      <div class="cta"><a class="btn pri" href="#api">Ver proyectos</a><a class="btn" href="https://github.com/metaliaw">Mi GitHub</a><a class="btn" href="https://www.linkedin.com/in/foresisfz/">LinkedIn</a><button type="button" class="btn cvbtn i-es" data-cv="es">Descargar CV (PDF)</button><button type="button" class="btn cvbtn i-en" data-cv="en">Download CV (PDF)</button></div>
+    </div>
+    <div class="side">
+    <button class="pet" id="pet" type="button" aria-label="Muchi, la mascota. Tócala para correr las pruebas">
+      <span class="bubble" id="bubble">¿Corremos las pruebas?</span>
+      <span class="cat" id="petImg" data-row="0"></span>
+    </button>
+    <div class="figs">
+      <div class="fg"><b>750+</b><span>pruebas automatizadas</span></div>
+      <div class="fg"><b>5</b><span>lenguajes con reporte JUnit</span></div>
+      <div class="fg"><b>3</b><span>proyectos con pipeline</span></div>
+    </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="fig" id="mapBox"><svg id="map" aria-hidden="true"></svg></div>
+    <p class="sr">Los tres pipelines siguen las mismas estaciones: push, pruebas, reporte JUnit XML, check y salida. MUCHI despliega en Cloud Run, Meowtillery en GitHub Pages y las pruebas de API con Karate publican su reporte HTML.</p>
+    <div class="key"><span><i style="background:var(--green)"></i>Línea MUCHI</span><span><i style="background:var(--violet)"></i>Línea API con Karate</span><span><i style="background:var(--blue)"></i>Línea Meowtillery</span><span><i style="background:var(--amber)"></i>Estación compartida: reporte JUnit</span></div>
+  </div>
+</header>
+
+<section class="band proj" id="exp" style="--c:var(--green)">
+  <div class="wrap">
+    <div class="head"><h2>Experiencia</h2><span class="pill">Banca y finanzas</span></div>
+    <p>Analista QA en proyectos del sector bancario y financiero.</p>
+    <div class="grid2">
+      <ul class="dec">
+        <li><b>Automatización de APIs con Karate DSL (BDD),</b> con trazabilidad 1:1 a más de 177 casos del plan de pruebas.</li>
+        <li><b>Pruebas de carga con k6:</b> rampas incrementales, umbrales de latencia y error según SLA, y diagnóstico de causa raíz.</li>
+        <li><b>Contrato de la API en OpenAPI 3.0,</b> documentado desde lo que la API hace de verdad.</li>
+        <li><b>Hallazgos de seguridad y cumplimiento normativo,</b> detectados, documentados y seguidos hasta su cierre.</li>
+      </ul>
+      <ul class="dec">
+        <li><b>Gestión de la matriz de pruebas</b> en AIO Test, historias en Jira y reporte de avances al Product Owner.</li>
+        <li><b>Monitoreo de procesos batch en Control-M</b> de sistemas críticos, con análisis de causa raíz. <span class="win">~10 % menos MTTR</span></li>
+        <li><b>Pruebas manuales de APIs REST y apps móviles,</b> con gestión de defectos. <span class="win">~15 % menos incidentes en producción</span></li>
+        <li><b>Agentes de IA</b> para acelerar la automatización, la documentación y el análisis de logs.</li>
+      </ul>
+    </div>
+    <div class="tags">Karate DSL · k6 · Playwright · Postman · OpenAPI 3.0 · JUnit 5 · Jira · AIO Test · Control-M · GitHub Actions</div>
+    <div class="grid2 i-es" style="margin-top:20px">
+      <div><h3>Formación</h3><ul class="dec"><li><b>Analista Programador</b> · INACAP, dic 2019</li><li><b>Diseño UX/UI</b> · Desafío Latam, ago 2020</li></ul></div>
+      <div><h3>Idiomas</h3><ul class="dec"><li><b>Español:</b> nativo</li><li><b>Inglés:</b> B2</li><li><b>Italiano:</b> C2</li></ul></div>
+    </div>
+    <div class="grid2 i-en" style="margin-top:20px">
+      <div><h3>Education</h3><ul class="dec"><li><b>Programmer Analyst</b> · INACAP, Dec 2019</li><li><b>UX/UI Design</b> · Desafío Latam, Aug 2020</li></ul></div>
+      <div><h3>Languages</h3><ul class="dec"><li><b>Spanish:</b> native</li><li><b>English:</b> B2</li><li><b>Italian:</b> C2</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band junit" id="hago">
+  <div class="wrap">
+    <h2>Qué hago</h2>
+    <div class="flow">
+      <div><b>Pruebas de API</b>Karate con JUnit 5: contrato, errores, paginación, OAuth2, límites de tráfico y latencia, con plan, defectos y evidencia.</div>
+      <div><b>Pruebas automatizadas</b>Unitarias e integración en Go, Python (pytest), JavaScript (Vitest) y GDScript.</div>
+      <div><b>CI/CD</b>GitHub Actions con jobs en paralelo, caché y deploy con puerta de calidad; Cloud Build y Cloud Run.</div>
+      <div><b>Reportes JUnit</b>Un formato para todos los runners, publicado como check en cada pull request.</div>
+      <div><b>Automatización con IA</b>Agentes de IA para escribir casos desde la especificación, armar pipelines y analizar fallas, siempre con revisión humana.</div>
+      <div><b>Calidad más allá del código</b>Traducciones completas, contenido reproducible y nada personal publicado, todo validado en CI.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="api" style="--c:var(--violet)">
+  <div class="wrap">
+    <div class="head"><h2>Pruebas de API con Karate</h2><span class="pill">Karate · JUnit 5 · Java · Maven</span></div>
+    <p>Mi forma de automatizar APIs, en dos partes: una plantilla abierta que cualquiera puede clonar y un caso real de certificación, contado sin datos del cliente.</p>
+
+    <h3>Caso real: certificación Open Banking, Fase 1</h3>
+    <p>Banco chileno, Open Data bajo la norma de la CMF (NCG 569). Certifiqué en pre-producción 15 endpoints más el token OAuth2, de punta a punta: plan, automatización, defectos, especificación y evidencia.</p>
+    <div class="figs kfig">
+      <div class="fg"><b>183/183</b><span>escenarios Karate pasan en la corrida final</span></div>
+      <div class="fg"><b>188</b><span>casos en el plan, divididos por fase</span></div>
+      <div class="fg"><b>33</b><span>defectos registrados y seguidos hasta su estado</span></div>
+      <div class="fg"><b>2,4 s</b><span>peor P95 por endpoint, bajo el límite de 4 s</span></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>Qué probé</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Área</th><th>Cómo</th><th>Resultado</th></tr></thead>
+          <tbody id="obRows"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>El entregable</h3>
+        <ul class="dec">
+          <li><b>Plan de pruebas</b> en Excel, caso por caso, con la evidencia de cada uno.</li>
+          <li><b>Reporte Karate</b> en HTML de la corrida final, en un solo archivo.</li>
+          <li><b>Registro de defectos</b> con severidad, estado y confirmación de desarrollo.</li>
+          <li><b>Especificación OpenAPI 3.0.3</b> de lo que la API hace de verdad, observada en las pruebas.</li>
+          <li><b>Colección de Postman</b> con pruebas de contrato, errores, paginación y filtros, para el equipo.</li>
+          <li><b>Evidencia de límites y latencia</b>, con 399 llamadas medidas sin caché.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Decisiones que cuentan</h3>
+    <ul class="dec">
+      <li><b>pageSize al azar en cada corrida.</b> El gateway guardaba las respuestas 10 minutos; con un tamaño fijo, una respuesta vieja daba falsos rojos.</li>
+      <li><b>Credenciales fuera de cada caso.</b> Cada feature agrega sus cabeceras en el <code>Background</code>, así los casos negativos quitan una a la vez.</li>
+      <li><b>Llamadas espaciadas a propósito.</b> El límite de ráfaga responde 529; la suite no se dispara a sí misma.</li>
+      <li><b>Alcance dicho claro.</b> Estrés y carga quedaron pendientes por los límites del ambiente, escritos en la entrega y no escondidos.</li>
+    </ul>
+
+    <h3>Plantilla abierta: karate-api-starter</h3>
+    <p>Proyecto base para clonar y adaptar, contra una API pública de demostración. Trae lo que uso en proyectos reales: ambientes, tags, datos de prueba, helpers y CI.</p>
+    <div class="cta"><a class="btn pri" href="https://github.com/metaliaw/karate-api-starter">Ver repositorio</a><a class="btn" href="https://github.com/metaliaw/karate-api-starter/actions/runs/47966803007">CI en verde</a></div>
+    <div class="flow kflow" id="kflow"></div>
+  </div>
+</section>
+
+<section class="band proj" id="caso" style="--c:var(--green)">
+  <div class="wrap">
+    <div class="i-es">
+    <div class="head"><h2>Caso de estudio: certificar una API regulada</h2><span class="pill">Banca · Open Data</span></div>
+    <p>La historia detrás del caso Open Banking: qué había que resolver, cómo lo abordé y qué quedó. Sin cliente, URLs ni detalle de defectos.</p>
+    <div class="star">
+      <div><b>Problema</b>Una API bancaria tenía que cumplir una norma del regulador antes de salir: 15 endpoints más OAuth2, en un ambiente con caché y límites de tráfico.</div>
+      <div><b>Riesgo</b>Un esquema mal implementado o un error mal formado es un incumplimiento. Y las pruebas mismas podían mentir: la caché y los límites daban falsos rojos.</div>
+      <div><b>Estrategia</b>Plan de 188 casos trazados 1:1 a escenarios Karate. Contrato, errores, paginación, token, cuotas y latencia. Pruebas diseñadas para no engañarse.</div>
+      <div><b>Resultado</b>183/183 escenarios en verde en la corrida final, 33 defectos seguidos hasta su estado y una especificación OpenAPI de lo que la API hace de verdad.</div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>Cómo lo hice</h3>
+        <ul class="dec">
+          <li><b>Primero el plan, después el código.</b> Cada caso del plan tiene su escenario, así el avance se mide en casos y no en scripts.</li>
+          <li><b>Las pruebas no se engañan solas.</b> pageSize al azar contra la caché y llamadas espaciadas contra el límite de ráfagas.</li>
+          <li><b>Medir en vez de suponer.</b> La expiración del token y la latencia se midieron (399 llamadas sin caché), no se copiaron del documento.</li>
+          <li><b>Cada defecto con su evidencia,</b> severidad y confirmación de desarrollo, reportado al Product Owner.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Qué aprendí</h3>
+        <ul class="dec">
+          <li><b>Lo que no se probó también es un resultado.</b> Estrés y carga quedaron escritos como pendientes, con su motivo.</li>
+          <li><b>La especificación real vale oro.</b> Documentar lo observado mostró diferencias que el documento original no tenía.</li>
+          <li><b>Un falso rojo cuesta confianza.</b> Una suite que falla por la caché deja de mirarse; por eso se diseña contra eso desde el inicio.</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+    <div class="i-en">
+    <div class="head"><h2>Case study: certifying a regulated API</h2><span class="pill">Banking · Open Data</span></div>
+    <p>The story behind the Open Banking case: what had to be solved, how I approached it and what was left. No client, URLs or defect details.</p>
+    <div class="star">
+      <div><b>Problem</b>A banking API had to meet a regulator's standard before launch: 15 endpoints plus OAuth2, in an environment with caching and rate limits.</div>
+      <div><b>Risk</b>A wrong schema or a malformed error is non-compliance. And the tests themselves could lie: caching and limits produced false failures.</div>
+      <div><b>Strategy</b>A 188-case plan traced 1:1 to Karate scenarios. Contract, errors, pagination, token, quotas and latency. Tests designed not to fool themselves.</div>
+      <div><b>Result</b>183/183 scenarios green in the final run, 33 defects tracked to their status and an OpenAPI spec of what the API really does.</div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>How I did it</h3>
+        <ul class="dec">
+          <li><b>Plan first, code second.</b> Every plan case has its scenario, so progress is measured in cases, not scripts.</li>
+          <li><b>Tests that don't fool themselves.</b> Random pageSize against the cache and spaced calls against the burst limit.</li>
+          <li><b>Measure instead of assuming.</b> Token expiry and latency were measured (399 uncached calls), not copied from the document.</li>
+          <li><b>Every defect with its evidence,</b> severity and dev confirmation, reported to the Product Owner.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What I learned</h3>
+        <ul class="dec">
+          <li><b>What wasn't tested is a result too.</b> Stress and load were written down as pending, with the reason.</li>
+          <li><b>The real spec is gold.</b> Documenting what was observed showed differences the original document didn't have.</li>
+          <li><b>A false failure costs trust.</b> A suite that fails because of the cache stops being watched, so you design against it from day one.</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="bug" style="--c:var(--amber)">
+  <div class="wrap">
+    <div class="i-es">
+    <div class="head"><h2>Cómo reporto un bug</h2><span class="pill">Ejemplo sobre MUCHI</span></div>
+    <p>Un reporte de ejemplo, escrito como los hago en Jira. El defecto es ficticio, sobre mi propio proyecto MUCHI, para mostrar el formato sin datos de clientes.</p>
+    <div class="bug">
+      <div class="id">MUCHI-142 · Bug</div>
+      <h3>La etiqueta "el más barato" no aparece cuando dos tiendas empatan en precio</h3>
+      <dl>
+        <dt>Severidad</dt><dd><span class="sev">Media</span> El usuario ve los precios, pero pierde la recomendación.</dd>
+        <dt>Prioridad</dt><dd>Alta: afecta la función principal del sitio.</dd>
+        <dt>Ambiente</dt><dd>Staging, build a1b2c3d · Chrome 131 en escritorio y Pixel 7</dd>
+        <dt>Precondición</dt><dd>Tienda Norte y Tienda Sur venden "Agumon" a $900.</dd>
+        <dt>Pasos</dt><dd><ol><li>Abrir la página de inicio.</li><li>Buscar "1 Agumon".</li><li>Revisar las ofertas del resultado.</li></ol></dd>
+      </dl>
+      <div class="cmp">
+        <div><b>Esperado</b>Una oferta marcada como "🐾 el más barato", según la regla de desempate (la primera por orden alfabético).</div>
+        <div><b>Obtenido</b>Ninguna oferta marcada. Las dos aparecen como normales.</div>
+      </div>
+      <dl>
+        <dt>Frecuencia</dt><dd>3 de 3 intentos. Con precios distintos funciona bien.</dd>
+        <dt>Evidencia</dt><dd>Captura, respuesta de <code>/api/searches</code> y traza de Playwright adjuntas.</dd>
+        <dt>Hipótesis</dt><dd>La comparación usa <code>&lt;</code> estricto y ninguna oferta gana el empate.</dd>
+        <dt>Cobertura</dt><dd>Se agrega un caso E2E de empate para que no vuelva.</dd>
+      </dl>
+    </div>
+    </div>
+    <div class="i-en">
+    <div class="head"><h2>How I report a bug</h2><span class="pill">Example on MUCHI</span></div>
+    <p>A sample report, written the way I do them in Jira. The defect is fictional, on my own MUCHI project, to show the format without client data.</p>
+    <div class="bug">
+      <div class="id">MUCHI-142 · Bug</div>
+      <h3>The "cheapest" label is missing when two stores tie on price</h3>
+      <dl>
+        <dt>Severity</dt><dd><span class="sev">Medium</span> The user sees the prices but loses the recommendation.</dd>
+        <dt>Priority</dt><dd>High: it affects the site's main feature.</dd>
+        <dt>Environment</dt><dd>Staging, build a1b2c3d · Chrome 131 on desktop and Pixel 7</dd>
+        <dt>Precondition</dt><dd>Tienda Norte and Tienda Sur both sell "Agumon" at $900.</dd>
+        <dt>Steps</dt><dd><ol><li>Open the home page.</li><li>Search for "1 Agumon".</li><li>Check the offers in the result.</li></ol></dd>
+      </dl>
+      <div class="cmp">
+        <div><b>Expected</b>One offer marked "🐾 the cheapest", per the tie-break rule (first in alphabetical order).</div>
+        <div><b>Actual</b>No offer is marked. Both show as regular.</div>
+      </div>
+      <dl>
+        <dt>Frequency</dt><dd>3 out of 3 tries. With different prices it works fine.</dd>
+        <dt>Evidence</dt><dd>Screenshot, <code>/api/searches</code> response and Playwright trace attached.</dd>
+        <dt>Hypothesis</dt><dd>The comparison uses a strict <code>&lt;</code> and no offer wins the tie.</dd>
+        <dt>Coverage</dt><dd>A tie E2E case is added so it doesn't come back.</dd>
+      </dl>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="muchi" style="--c:var(--red)">
+  <div class="wrap">
+    <div class="head"><h2>MUCHI</h2><span class="pill">Go · Python · React</span></div>
+    <p>Buscador de stock en tiendas online. Toda la pirámide de pruebas, de unitarias a end-to-end con Playwright y carga con k6, corre en paralelo en GitHub Actions, con reporte JUnit y análisis de cobertura en cada cambio.</p>
+    <div class="cta"><a class="btn pri" href="https://github.com/metaliaw/muchi">Ver repositorio</a><a class="btn" href="https://github.com/metaliaw/muchi/actions/runs/47961572613">CI en verde</a></div>
+    <div class="grid2">
+      <div>
+        <h3>Pruebas por capa</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Capa</th><th>Herramienta</th><th>Qué cubre</th><th>Pruebas</th><th>Cobertura</th></tr></thead>
+          <tbody id="muchiRows"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Decisiones de calidad</h3>
+        <ul class="dec">
+          <li><b>Un job por capa, en paralelo.</b> Si cae el front, igual se sabe cómo quedaron el backend y el BFF.</li>
+          <li><b>El reporte corre siempre</b> (<code>if: always()</code>): muestra qué falló aunque falle un job.</li>
+          <li><b>Detector de carreras</b> (<code>go test -race</code>): encontró dos carreras intermitentes en dobles de prueba concurrentes, ya corregidas.</li>
+          <li><b>E2E contra el contrato real.</b> Playwright usa el BFF de producción con una API falsa detrás: sin tiendas reales, sin flakiness de red.</li>
+          <li><b>Cobertura en cada corrida,</b> de Go, Python y JS en un solo resumen.</li>
+          <li><b>El SLA como prueba.</b> k6 sube en rampa hasta 25 usuarios; si el p95 de un endpoint pasa su límite, el CI falla y el umbral roto aparece en el JUnit. Hoy: p95 de 2 ms, 0 % de errores.</li>
+          <li><b>Sin secretos en CI.</b> El BFF exige URL y token de la API al arrancar, así que el CI le da valores falsos: ninguna prueba toca la API real.</li>
+          <li><b>CI separado del CD.</b> GitHub Actions valida y Cloud Build despliega a Cloud Run.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="meow" style="--c:var(--blue)">
+  <div class="wrap">
+    <div class="head"><h2>Meowtillery</h2><span class="pill">Godot · GDScript · Python</span></div>
+    <p>Juego táctico por turnos con cartas, publicado en la web. El pipeline prueba la lógica del juego sin pantalla, revisa traducción, música y privacidad, y recién ahí publica en GitHub Pages.</p>
+    <div class="cta"><a class="btn pri" href="https://github.com/metaliaw/meowtillery">Ver repositorio</a><a class="btn" href="https://metaliaw.github.io/meowtillery/">Jugar en el navegador</a></div>
+    <div class="grid2">
+      <div>
+        <h3>Etapas del pipeline</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Job</th><th>Qué valida</th><th>Bloquea el deploy</th></tr></thead>
+          <tbody id="meowRows"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Decisiones de calidad</h3>
+        <ul class="dec">
+          <li><b>Reporter JUnit propio en GDScript.</b> Godot no trae uno: <code>tests/junit.gd</code> convierte cada función <code>_probar_*</code> en una suite y cada comprobación en un caso, con su tiempo.</li>
+          <li><b>Pruebas headless.</b> Godot corre sin pantalla en el runner, con el motor en caché entre corridas.</li>
+          <li><b>Contenido como prueba.</b> Falla si falta una traducción o si los MIDI no salen del script que los genera.</li>
+          <li><b>Privacidad automatizada.</b> Falla si un archivo personal llega al repo o a la build web.</li>
+          <li><b>Deploy con puerta.</b> Publicar en Pages necesita que pruebas y revisiones pasen, y solo corre desde <code>main</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="ia" style="--c:var(--blue)">
+  <div class="wrap">
+    <div class="head"><h2>Automatizar con herramientas de IA</h2><span class="pill">Agentes · CI · revisión humana</span></div>
+    <p>Uso agentes de IA, como Claude Code, como un compañero de QA que trabaja rápido. La IA propone y ejecuta; yo defino qué probar, reviso cada cambio y decido qué entra.</p>
+    <div class="grid2">
+      <div>
+        <h3>Dónde me ahorra tiempo</h3>
+        <ul class="dec">
+          <li><b>Casos desde la especificación.</b> De un OpenAPI o una historia de usuario saca escenarios Karate, incluidos los negativos y los bordes.</li>
+          <li><b>Pipelines de CI.</b> El CI de MUCHI, con tres capas y reporte JUnit, lo armé con un agente y quedó en verde en la primera corrida.</li>
+          <li><b>Análisis de fallas.</b> Lee el log y separa un defecto real de un problema del ambiente: un 403 del proxy no es un bug de la API.</li>
+          <li><b>Datos de prueba y documentación.</b> JSON de prueba, README y reportes, escritos en minutos.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Las reglas que sigo</h3>
+        <ul class="dec">
+          <li><b>Nada sin revisar.</b> Leo cada caso generado: una aserción que no falla nunca no prueba nada.</li>
+          <li><b>Sin datos sensibles.</b> Credenciales, tokens y datos de clientes no se le pasan a la IA ni quedan en el repo.</li>
+          <li><b>La evidencia manda.</b> Un caso está listo cuando corre en el pipeline, no cuando la IA dice que está.</li>
+          <li><b>La IA no decide el alcance.</b> Qué se prueba, qué riesgo se acepta y qué queda pendiente lo decido yo con el equipo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band junit">
+  <div class="wrap">
+    <h2>JUnit: un formato para cinco lenguajes</h2>
+    <p>Karate corre sobre JUnit 5, en Java. Pero el formato de resultados de JUnit también es el estándar que leen GitHub, GitLab, Jenkins, Azure DevOps y SonarQube. Por eso lo emiten todos mis proyectos, aunque no estén en Java, y así todos los runners caben en un mismo tablero.</p>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><p style="color:var(--ink);font-size:16px"><b>¿Hablamos?</b> Escríbeme por <a href="https://www.linkedin.com/in/foresisfz/">LinkedIn</a> o mira mi trabajo en <a href="https://github.com/metaliaw">GitHub</a>.</p><p class="note">Las cifras salen de los repositorios a diciembre de 2026: tests de Go por función <code>Test*</code>, de Python y JS por caso ejecutado, de Godot por suite <code>_probar_*</code> y de Karate por escenario de la corrida final. El caso Open Banking omite cliente, URLs y detalle de defectos.</p></div></footer>
+
+<script>
+{
+const muchi=[
+  ["Backend","Go + gotestsum","API, workers y conectores a Shopify, WooCommerce y PrestaShop","238 + 35","60 %"],
+  ["BFF","pytest","Servidor web, búsqueda, textos y acentos","243","93 %"],
+  ["Frontend","Vitest + vite build","Componentes y lógica del sitio en React","89","61 %"],
+  ["End-to-end","Playwright","El sitio en un navegador real, en escritorio y celular","5 × 2","—"],
+  ["Carga","k6","Rampa de 25 usuarios contra el BFF, con SLA por endpoint","8 umbrales","—"]
+];
+const meow=[
+  ["Pruebas del juego","60 suites de combate, moral, hangar y dos jugadores, con reporte JUnit","Sí"],
+  ["Traducción, música y privacidad","Inglés completo, MIDI reproducibles y nada personal publicado","Sí"],
+  ["Publicar la web","Build web desplegada en GitHub Pages","Es el deploy"]
+];
+const ob=[
+  ["Contrato","Esquema de la norma en los 15 endpoints, providerId y formato de error único","Cumple"],
+  ["Errores","400, 401, 404, 405 y 406, cada uno con su caso negativo","Cumple"],
+  ["Paginación y filtros","Tamaños de página, límites y combinaciones de filtros","Cumple"],
+  ["OAuth2","Emisión del token y expiración medida: 200 a los 3.540 s, 401 a los 3.615 s","Cumple"],
+  ["Cuota por minuto","60 llamadas OK, 429 en la 61 con Retry-After en rango","Cumple"],
+  ["Ráfagas","Llamadas simultáneas de 8 a 40: 529 con Retry-After de 0 a 5 s","Cumple"],
+  ["Latencia","399 llamadas sin caché: P95 de 1,7 a 2,4 s, máximo 3,8 s","Cumple"],
+  ["Estrés y carga","23 casos a la espera de un cliente sin límites de tráfico","Pendiente"]
+];
+const kf=[
+  ["Ambientes","karate-config.js, con BASE_URL por variable"],["Tags","@smoke y @negative para filtrar"],["Datos","Scenario Outline y JSON en api/data"],["Helpers","features reutilizables con call read()"],["Paralelo","Runner con JUnit 5, 5 hilos"],["CI","GitHub Actions con Java 17 y reporte"]
+];
+const O=["Área","Cómo","Resultado"];
+document.getElementById("obRows").innerHTML=ob.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${O[i]}"${i===2?` class="n" style="color:var(${c==="Cumple"?"--green":"--amber"})"`:''}>${i===2&&c==="Cumple"?"✓ ":""}${c}</td>`).join("")}</tr>`).join("");
+document.getElementById("kflow").innerHTML=kf.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
+const flow=[
+  ["Java","Karate + JUnit 5, surefire XML"],["Go","gotestsum --junitfile"],["Python","pytest --junitxml"],["JavaScript","vitest --reporter=junit"],["GDScript","tests/junit.gd propio"],["Publicación","check en GitHub y artefacto descargable"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const H=["Capa","Herramienta","Qué cubre","Pruebas","Cobertura"],M=["Job","Qué valida","Bloquea el deploy"];
+document.getElementById("muchiRows").innerHTML=muchi.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${H[i]}"${i>=3?' class="n"':''}>${esc(c)}</td>`).join("")}</tr>`).join("");
+document.getElementById("meowRows").innerHTML=meow.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${M[i]}">${esc(c)}</td>`).join("")}</tr>`).join("");
+document.getElementById("flow").innerHTML=flow.map(([a,b])=>`<div><b>${esc(a)}</b><code>${esc(b)}</code></div>`).join("");
+
+const s=document.getElementById("map");
+const ST={es:["Push","Pruebas","JUnit XML","Reporte","Deploy"],en:["Push","Tests","JUnit XML","Report","Deploy"]};
+const SUB_EN={red:["GitHub","Unit · E2E · k6","4 files","PR check","Cloud Run"],violet:["main or PR","Karate · Maven","surefire","artifact","HTML report"],blue:["main or PR","Godot headless","junit.gd","PR check","GitHub Pages"]};
+const SUB_ES={red:["GitHub","Unit · E2E · k6","3 archivos","check en PR","Cloud Run"],violet:["main o PR","Karate · Maven","surefire","artefacto","Reporte HTML"],blue:["main o PR","Godot headless","junit.gd","check en PR","GitHub Pages"]};
+const draw=()=>{
+  const en=window.LANG==="en",stations=ST[en?"en":"es"],sub=en?SUB_EN:SUB_ES;
+  const W=s.clientWidth,Ht=s.clientHeight,narrow=W<520;
+  const mx=narrow?40:70,x=i=>mx+i*(W-2*mx)/(stations.length-1);
+  const yR=Ht*0.24,yB=Ht*0.80,yM=(yR+yB)/2;
+  const line=(y,c)=>{
+    const d=`M${x(0)},${y} L${x(1)},${y} L${x(2)-40},${y} L${x(2)},${yM} L${x(2)+40},${y} L${x(4)},${y}`;
+    return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${narrow?10:14}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  };
+  let o=line(yR,"var(--red)")+line(yB,"var(--blue)")+`<path d="M${x(0)},${yM} L${x(4)},${yM}" fill="none" stroke="var(--violet)" stroke-width="${narrow?10:14}" stroke-linecap="round"/>`;
+  stations.forEach((n,i)=>{
+    if(i===2){
+      o+=`<rect x="${x(2)-22}" y="${yM-22}" width="44" height="44" rx="22" fill="var(--bg)" stroke="var(--amber)" stroke-width="8"/>`;
+      if(!narrow) o+=`<text x="${x(2)+34}" y="${yM+5}">${n}</text>`;
+      return;
+    }
+    [[yR,"red",-1],[yM,"violet",0],[yB,"blue",1]].forEach(([y,c,dir])=>{
+      o+=`<circle cx="${x(i)}" cy="${y}" r="${narrow?9:12}" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
+      if(!narrow) o+=`<text x="${x(i)}" y="${dir===0?y-24:y+dir*34+(dir>0?6:0)}" text-anchor="middle" style="font-weight:400;fill:var(--mute)">${sub[c][i]}</text>`;
+    });
+    o+=`<text x="${x(i)}" y="${yR-(narrow?24:62)}" text-anchor="middle" style="font-weight:800">${narrow&&n.length>7?n.slice(0,6)+'.':n}</text>`;
+  });
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);window.redrawMap=draw;
+const pet=document.getElementById("pet"),img=document.getElementById("petImg"),bub=document.getElementById("bubble");
+const LINES={es:["✓ 580 passed, 0 failed","✓ 183/183 escenarios Karate","✓ Pipeline en verde","✓ Reporte JUnit listo"],en:["✓ 580 passed, 0 failed","✓ 183/183 Karate scenarios","✓ Pipeline is green","✓ JUnit report ready"]};
+const IDLE={es:"¿Corremos las pruebas?",en:"Shall we run the tests?"};
+const L=()=>window.LANG==="en"?"en":"es";
+let k=0,t;
+const happy=()=>{clearTimeout(t);img.dataset.row="2";bub.textContent=LINES[L()][k++%LINES[L()].length];pet.classList.add("ok");t=setTimeout(()=>{img.dataset.row="0";bub.textContent=IDLE[L()];pet.classList.remove("ok")},2600)};
+pet.addEventListener("click",happy);pet.addEventListener("mouseenter",happy);
+const root=document.documentElement,mb=document.getElementById("mode");
+let saved=null;try{saved=localStorage.getItem("sophie_modo")}catch(e){}
+const setMode=m=>{root.dataset.mode=m;const d=m==="dark";mb.setAttribute("aria-pressed",d);document.getElementById("modeIcon").textContent=d?"☾":"☀";document.getElementById("modeText").textContent=window.LANG==="en"?(d?"Dark mode":"Light mode"):(d?"Modo oscuro":"Modo claro");try{localStorage.setItem("sophie_modo",m)}catch(e){}};
+setMode(saved==="light"?"light":"dark");
+mb.addEventListener("click",()=>setMode(root.dataset.mode==="dark"?"light":"dark"));
+window.refreshMode=()=>setMode(root.dataset.mode);
+window.refreshPet=()=>{if(!pet.classList.contains("ok"))bub.textContent=IDLE[L()];pet.setAttribute("aria-label",L()==="en"?"Muchi, the mascot. Tap her to run the tests":"Muchi, la mascota. Tócala para correr las pruebas")};
+}
+</script>
+<script>
+{
+// Traducción al inglés: cada bloque se reconoce por su texto en español.
+const norm=s=>s.replace(/\s+/g," ").trim();
+const EN={
+"Pruebas, CI/CD y APIs":"Testing, CI/CD and APIs",
+"Hola, soy Sophie.Hago QA y automatización de pruebas.":"Hi, I'm Sophie.<span class=\"role\">I do QA and test automation.</span>",
+"Analista QA en el sector bancario y financiero. Automatizo pruebas de API, de punta a punta y de carga, y sigo cada hallazgo hasta su cierre.":"QA analyst in banking and finance. I automate API, end-to-end and load tests, and I follow every finding through to closure.",
+"Ver proyectos":"See projects","Mi GitHub":"My GitHub","LinkedIn":"LinkedIn","Ver repositorio":"View repository","CI en verde":"Green CI","Jugar en el navegador":"Play in the browser",
+"pruebas automatizadas":"automated tests","lenguajes con reporte JUnit":"languages with JUnit reports","proyectos con pipeline":"projects with a pipeline",
+"Los tres pipelines siguen las mismas estaciones: push, pruebas, reporte JUnit XML, check y salida. MUCHI despliega en Cloud Run, Meowtillery en GitHub Pages y las pruebas de API con Karate publican su reporte HTML.":"All three pipelines share the same stations: push, tests, JUnit XML report, check and release. MUCHI deploys to Cloud Run, Meowtillery to GitHub Pages, and the Karate API tests publish their HTML report.",
+"Línea MUCHI":"MUCHI line","Línea API con Karate":"Karate API line","Línea Meowtillery":"Meowtillery line","Estación compartida: reporte JUnit":"Shared station: JUnit report",
+"Experiencia":"Experience","Banca y finanzas":"Banking and finance",
+"Analista QA en proyectos del sector bancario y financiero.":"QA analyst on banking and financial projects.",
+"Automatización de APIs con Karate DSL (BDD), con trazabilidad 1:1 a más de 177 casos del plan de pruebas.":"<b>API automation with Karate DSL (BDD),</b> with 1:1 traceability to more than 177 test plan cases.",
+"Pruebas de carga con k6: rampas incrementales, umbrales de latencia y error según SLA, y diagnóstico de causa raíz.":"<b>Load testing with k6:</b> incremental ramps, latency and error thresholds per SLA, and root cause analysis.",
+"Contrato de la API en OpenAPI 3.0, documentado desde lo que la API hace de verdad.":"<b>API contract in OpenAPI 3.0,</b> documented from what the API actually does.",
+"Hallazgos de seguridad y cumplimiento normativo, detectados, documentados y seguidos hasta su cierre.":"<b>Security and regulatory compliance findings,</b> detected, documented and tracked to closure.",
+"Gestión de la matriz de pruebas en AIO Test, historias en Jira y reporte de avances al Product Owner.":"<b>Test matrix management</b> in AIO Test, stories in Jira and progress reports to the Product Owner.",
+"Monitoreo de procesos batch en Control-M de sistemas críticos, con análisis de causa raíz. ~10 % menos MTTR":"<b>Monitoring Control-M batch jobs</b> for critical systems, with root cause analysis. <span class=\"win\">~10% lower MTTR</span>",
+"Pruebas manuales de APIs REST y apps móviles, con gestión de defectos. ~15 % menos incidentes en producción":"<b>Manual testing of REST APIs and mobile apps,</b> with defect management. <span class=\"win\">~15% fewer production incidents</span>",
+"Agentes de IA para acelerar la automatización, la documentación y el análisis de logs.":"<b>AI agents</b> to speed up automation, documentation and log analysis.",
+"Qué hago":"What I do",
+"Pruebas de APIKarate con JUnit 5: contrato, errores, paginación, OAuth2, límites de tráfico y latencia, con plan, defectos y evidencia.":"<b>API testing</b>Karate on JUnit 5: contract, errors, pagination, OAuth2, rate limits and latency, with plan, defects and evidence.",
+"Pruebas automatizadasUnitarias e integración en Go, Python (pytest), JavaScript (Vitest) y GDScript.":"<b>Automated tests</b>Unit and integration in Go, Python (pytest), JavaScript (Vitest) and GDScript.",
+"CI/CDGitHub Actions con jobs en paralelo, caché y deploy con puerta de calidad; Cloud Build y Cloud Run.":"<b>CI/CD</b>GitHub Actions with parallel jobs, caching and quality-gated deploys; Cloud Build and Cloud Run.",
+"Reportes JUnitUn formato para todos los runners, publicado como check en cada pull request.":"<b>JUnit reports</b>One format for every runner, published as a check on each pull request.",
+"Automatización con IAAgentes de IA para escribir casos desde la especificación, armar pipelines y analizar fallas, siempre con revisión humana.":"<b>AI-assisted automation</b>AI agents to write cases from the spec, build pipelines and analyze failures, always with human review.",
+"Calidad más allá del códigoTraducciones completas, contenido reproducible y nada personal publicado, todo validado en CI.":"<b>Quality beyond code</b>Complete translations, reproducible content and nothing personal published, all checked in CI.",
+"Pruebas de API con Karate":"API testing with Karate",
+"Mi forma de automatizar APIs, en dos partes: una plantilla abierta que cualquiera puede clonar y un caso real de certificación, contado sin datos del cliente.":"How I automate APIs, in two parts: an open template anyone can clone, and a real certification case told without client data.",
+"Caso real: certificación Open Banking, Fase 1":"Real case: Open Banking certification, Phase 1",
+"Banco chileno, Open Data bajo la norma de la CMF (NCG 569). Certifiqué en pre-producción 15 endpoints más el token OAuth2, de punta a punta: plan, automatización, defectos, especificación y evidencia.":"A Chilean bank, Open Data under the CMF regulation (NCG 569). I certified 15 endpoints plus the OAuth2 token in pre-production, end to end: plan, automation, defects, specification and evidence.",
+"escenarios Karate pasan en la corrida final":"Karate scenarios pass in the final run","casos en el plan, divididos por fase":"cases in the plan, split by phase","defectos registrados y seguidos hasta su estado":"defects logged and tracked to their status","2,4 s":"2.4 s","peor P95 por endpoint, bajo el límite de 4 s":"worst P95 per endpoint, under the 4 s limit",
+"Qué probé":"What I tested","El entregable":"The deliverable","Decisiones que cuentan":"Decisions that matter",
+"Área":"Area","Cómo":"How","Resultado":"Result",
+"Plan de pruebas en Excel, caso por caso, con la evidencia de cada uno.":"<b>Test plan</b> in Excel, case by case, with evidence for each.",
+"Reporte Karate en HTML de la corrida final, en un solo archivo.":"<b>Karate report</b> in HTML from the final run, in a single file.",
+"Registro de defectos con severidad, estado y confirmación de desarrollo.":"<b>Defect log</b> with severity, status and confirmation from development.",
+"Especificación OpenAPI 3.0.3 de lo que la API hace de verdad, observada en las pruebas.":"<b>OpenAPI 3.0.3 specification</b> of what the API actually does, observed during testing.",
+"Colección de Postman con pruebas de contrato, errores, paginación y filtros, para el equipo.":"<b>Postman collection</b> with contract, error, pagination and filter tests, for the team.",
+"Evidencia de límites y latencia, con 399 llamadas medidas sin caché.":"<b>Rate limit and latency evidence</b>, with 399 uncached calls measured.",
+"pageSize al azar en cada corrida. El gateway guardaba las respuestas 10 minutos; con un tamaño fijo, una respuesta vieja daba falsos rojos.":"<b>Random pageSize on every run.</b> The gateway cached responses for 10 minutes; with a fixed size, a stale response caused false failures.",
+"Credenciales fuera de cada caso. Cada feature agrega sus cabeceras en el Background, así los casos negativos quitan una a la vez.":"<b>Credentials outside each case.</b> Each feature adds its headers in the <code>Background</code>, so negative cases can drop one at a time.",
+"Llamadas espaciadas a propósito. El límite de ráfaga responde 529; la suite no se dispara a sí misma.":"<b>Calls spaced on purpose.</b> The burst limit answers 529; the suite does not trip itself.",
+"Alcance dicho claro. Estrés y carga quedaron pendientes por los límites del ambiente, escritos en la entrega y no escondidos.":"<b>Scope stated clearly.</b> Stress and load stayed pending because of environment limits, written into the deliverable, not hidden.",
+"Plantilla abierta: karate-api-starter":"Open template: karate-api-starter",
+"Proyecto base para clonar y adaptar, contra una API pública de demostración. Trae lo que uso en proyectos reales: ambientes, tags, datos de prueba, helpers y CI.":"A starter project to clone and adapt, against a public demo API. It has what I use on real projects: environments, tags, test data, helpers and CI.",
+"Buscador de stock en tiendas online. Toda la pirámide de pruebas, de unitarias a end-to-end con Playwright y carga con k6, corre en paralelo en GitHub Actions, con reporte JUnit y análisis de cobertura en cada cambio.":"A stock finder across online stores. The whole test pyramid, from unit tests to end-to-end with Playwright and load with k6, runs in parallel on GitHub Actions, with JUnit reports and coverage analysis on every change.",
+"Pruebas por capa":"Tests by layer","Decisiones de calidad":"Quality decisions","Etapas del pipeline":"Pipeline stages",
+"Capa":"Layer","Herramienta":"Tool","Qué cubre":"What it covers","Pruebas":"Tests","Cobertura":"Coverage","Job":"Job","Qué valida":"What it checks","Bloquea el deploy":"Blocks the deploy",
+"Un job por capa, en paralelo. Si cae el front, igual se sabe cómo quedaron el backend y el BFF.":"<b>One job per layer, in parallel.</b> If the front breaks, you still know how the backend and the BFF did.",
+"El reporte corre siempre (if: always()): muestra qué falló aunque falle un job.":"<b>The report always runs</b> (<code>if: always()</code>): it shows what failed even when a job fails.",
+"Detector de carreras (go test -race): encontró dos carreras intermitentes en dobles de prueba concurrentes, ya corregidas.":"<b>Race detector</b> (<code>go test -race</code>): it found two intermittent races in concurrent test doubles, now fixed.",
+"E2E contra el contrato real. Playwright usa el BFF de producción con una API falsa detrás: sin tiendas reales, sin flakiness de red.":"<b>E2E against the real contract.</b> Playwright uses the production BFF with a fake API behind it: no real stores, no network flakiness.",
+"Cobertura en cada corrida, de Go, Python y JS en un solo resumen.":"<b>Coverage on every run,</b> for Go, Python and JS in one summary.",
+"El SLA como prueba. k6 sube en rampa hasta 25 usuarios; si el p95 de un endpoint pasa su límite, el CI falla y el umbral roto aparece en el JUnit. Hoy: p95 de 2 ms, 0 % de errores.":"<b>The SLA as a test.</b> k6 ramps up to 25 users; if an endpoint's p95 crosses its limit, CI fails and the broken threshold shows up in the JUnit report. Today: 2 ms p95, 0% errors.",
+"Sin secretos en CI. El BFF exige URL y token de la API al arrancar, así que el CI le da valores falsos: ninguna prueba toca la API real.":"<b>No secrets in CI.</b> The BFF requires an API URL and token at startup, so CI gives it fake values: no test touches the real API.",
+"CI separado del CD. GitHub Actions valida y Cloud Build despliega a Cloud Run.":"<b>CI separate from CD.</b> GitHub Actions validates and Cloud Build deploys to Cloud Run.",
+"Juego táctico por turnos con cartas, publicado en la web. El pipeline prueba la lógica del juego sin pantalla, revisa traducción, música y privacidad, y recién ahí publica en GitHub Pages.":"A turn-based tactics game with cards, published on the web. The pipeline tests the game logic headless, checks translation, music and privacy, and only then publishes to GitHub Pages.",
+"Reporter JUnit propio en GDScript. Godot no trae uno: tests/junit.gd convierte cada función _probar_* en una suite y cada comprobación en un caso, con su tiempo.":"<b>Custom JUnit reporter in GDScript.</b> Godot has none: <code>tests/junit.gd</code> turns each <code>_probar_*</code> function into a suite and each check into a timed case.",
+"Pruebas headless. Godot corre sin pantalla en el runner, con el motor en caché entre corridas.":"<b>Headless tests.</b> Godot runs without a screen on the runner, with the engine cached between runs.",
+"Contenido como prueba. Falla si falta una traducción o si los MIDI no salen del script que los genera.":"<b>Content as a test.</b> It fails if a translation is missing or if the MIDI files do not match the script that generates them.",
+"Privacidad automatizada. Falla si un archivo personal llega al repo o a la build web.":"<b>Automated privacy.</b> It fails if a personal file reaches the repo or the web build.",
+"Deploy con puerta. Publicar en Pages necesita que pruebas y revisiones pasen, y solo corre desde main.":"<b>Gated deploy.</b> Publishing to Pages needs tests and checks to pass, and only runs from <code>main</code>.",
+"Automatizar con herramientas de IA":"Automating with AI tools","Agentes · CI · revisión humana":"Agents · CI · human review",
+"Uso agentes de IA, como Claude Code, como un compañero de QA que trabaja rápido. La IA propone y ejecuta; yo defino qué probar, reviso cada cambio y decido qué entra.":"I use AI agents, such as Claude Code, as a fast-working QA teammate. The AI proposes and runs; I define what to test, review every change and decide what gets in.",
+"Dónde me ahorra tiempo":"Where it saves me time","Las reglas que sigo":"The rules I follow",
+"Casos desde la especificación. De un OpenAPI o una historia de usuario saca escenarios Karate, incluidos los negativos y los bordes.":"<b>Cases from the spec.</b> From an OpenAPI file or a user story it drafts Karate scenarios, including negative and edge cases.",
+"Pipelines de CI. El CI de MUCHI, con tres capas y reporte JUnit, lo armé con un agente y quedó en verde en la primera corrida.":"<b>CI pipelines.</b> I built MUCHI's CI, with three layers and JUnit reports, with an agent, and it went green on the first run.",
+"Análisis de fallas. Lee el log y separa un defecto real de un problema del ambiente: un 403 del proxy no es un bug de la API.":"<b>Failure analysis.</b> It reads the log and separates a real defect from an environment problem: a proxy 403 is not an API bug.",
+"Datos de prueba y documentación. JSON de prueba, README y reportes, escritos en minutos.":"<b>Test data and documentation.</b> Test JSON, READMEs and reports, written in minutes.",
+"Nada sin revisar. Leo cada caso generado: una aserción que no falla nunca no prueba nada.":"<b>Nothing unreviewed.</b> I read every generated case: an assertion that never fails tests nothing.",
+"Sin datos sensibles. Credenciales, tokens y datos de clientes no se le pasan a la IA ni quedan en el repo.":"<b>No sensitive data.</b> Credentials, tokens and client data are never given to the AI or left in the repo.",
+"La evidencia manda. Un caso está listo cuando corre en el pipeline, no cuando la IA dice que está.":"<b>Evidence rules.</b> A case is done when it runs in the pipeline, not when the AI says it is.",
+"La IA no decide el alcance. Qué se prueba, qué riesgo se acepta y qué queda pendiente lo decido yo con el equipo.":"<b>The AI does not set scope.</b> What gets tested, which risk is accepted and what stays pending, I decide with the team.",
+"JUnit: un formato para cinco lenguajes":"JUnit: one format for five languages",
+"Karate corre sobre JUnit 5, en Java. Pero el formato de resultados de JUnit también es el estándar que leen GitHub, GitLab, Jenkins, Azure DevOps y SonarQube. Por eso lo emiten todos mis proyectos, aunque no estén en Java, y así todos los runners caben en un mismo tablero.":"Karate runs on JUnit 5, in Java. But the JUnit result format is also the standard that GitHub, GitLab, Jenkins, Azure DevOps and SonarQube read. That is why all my projects emit it, even outside Java, so every runner fits on one dashboard.",
+"¿Hablamos? Escríbeme por LinkedIn o mira mi trabajo en GitHub.":"<b>Let's talk.</b> Reach me on <a href=\"https://www.linkedin.com/in/foresisfz/\">LinkedIn</a> or see my work on <a href=\"https://github.com/metaliaw\">GitHub</a>.",
+"Las cifras salen de los repositorios a diciembre de 2026: tests de Go por función Test*, de Python y JS por caso ejecutado, de Godot por suite _probar_* y de Karate por escenario de la corrida final. El caso Open Banking omite cliente, URLs y detalle de defectos.":"Figures come from the repositories as of December 2026: Go tests by <code>Test*</code> function, Python and JS by executed case, Godot by <code>_probar_*</code> suite and Karate by scenario in the final run. The Open Banking case leaves out the client, URLs and defect details."
+};
+const ROWS={
+muchi:{es:[["Backend","Go + gotestsum","API, workers y conectores a Shopify, WooCommerce y PrestaShop","238 + 35","60 %"],["BFF","pytest","Servidor web, búsqueda, textos y acentos","243","93 %"],["Frontend","Vitest + vite build","Componentes y lógica del sitio en React","89","61 %"],["End-to-end","Playwright","El sitio en un navegador real, en escritorio y celular","5 × 2","—"],["Carga","k6","Rampa de 25 usuarios contra el BFF, con SLA por endpoint","8 umbrales","—"]],
+  en:[["Backend","Go + gotestsum","API, workers and Shopify, WooCommerce and PrestaShop connectors","238 + 35","60%"],["BFF","pytest","Web server, search, copy and accents","243","93%"],["Frontend","Vitest + vite build","Site components and logic in React","89","61%"],["End-to-end","Playwright","The site in a real browser, desktop and phone","5 × 2","—"],["Load","k6","25-user ramp against the BFF, SLA per endpoint","8 thresholds","—"]]},
+meow:{es:[["Pruebas del juego","60 suites de combate, moral, hangar y dos jugadores, con reporte JUnit","Sí"],["Traducción, música y privacidad","Inglés completo, MIDI reproducibles y nada personal publicado","Sí"],["Publicar la web","Build web desplegada en GitHub Pages","Es el deploy"]],
+  en:[["Game tests","60 suites for combat, morale, hangar and two players, with a JUnit report","Yes"],["Translation, music and privacy","Full English, reproducible MIDI and nothing personal published","Yes"],["Publish the web build","Web build deployed to GitHub Pages","It is the deploy"]]},
+ob:{es:[["Contrato","Esquema de la norma en los 15 endpoints, providerId y formato de error único",1],["Errores","400, 401, 404, 405 y 406, cada uno con su caso negativo",1],["Paginación y filtros","Tamaños de página, límites y combinaciones de filtros",1],["OAuth2","Emisión del token y expiración medida: 200 a los 3.540 s, 401 a los 3.615 s",1],["Cuota por minuto","60 llamadas OK, 429 en la 61 con Retry-After en rango",1],["Ráfagas","Llamadas simultáneas de 8 a 40: 529 con Retry-After de 0 a 5 s",1],["Latencia","399 llamadas sin caché: P95 de 1,7 a 2,4 s, máximo 3,8 s",1],["Estrés y carga","23 casos a la espera de un cliente sin límites de tráfico",0]],
+  en:[["Contract","The regulation's schema on all 15 endpoints, providerId and a single error format",1],["Errors","400, 401, 404, 405 and 406, each with its negative case",1],["Pagination and filters","Page sizes, limits and filter combinations",1],["OAuth2","Token issuance and measured expiry: 200 at 3,540 s, 401 at 3,615 s",1],["Per-minute quota","60 calls OK, 429 on call 61 with Retry-After in range",1],["Bursts","8 to 40 simultaneous calls: 529 with Retry-After of 0 to 5 s",1],["Latency","399 uncached calls: P95 from 1.7 to 2.4 s, max 3.8 s",1],["Stress and load","23 cases waiting for a client without rate limits",0]]},
+kf:{es:[["Ambientes","karate-config.js, con BASE_URL por variable"],["Tags","@smoke y @negative para filtrar"],["Datos","Scenario Outline y JSON en api/data"],["Helpers","features reutilizables con call read()"],["Paralelo","Runner con JUnit 5, 5 hilos"],["CI","GitHub Actions con Java 17 y reporte"]],
+  en:[["Environments","karate-config.js, with BASE_URL from a variable"],["Tags","@smoke and @negative to filter"],["Data","Scenario Outline and JSON in api/data"],["Helpers","reusable features with call read()"],["Parallel","JUnit 5 runner, 5 threads"],["CI","GitHub Actions with Java 17 and reports"]]},
+flow:{es:[["Java","Karate + JUnit 5, surefire XML"],["Go","gotestsum --junitfile"],["Python","pytest --junitxml"],["JavaScript","vitest --reporter=junit"],["GDScript","tests/junit.gd propio"],["Publicación","check en GitHub y artefacto descargable"]],
+  en:[["Java","Karate + JUnit 5, surefire XML"],["Go","gotestsum --junitfile"],["Python","pytest --junitxml"],["JavaScript","vitest --reporter=junit"],["GDScript","custom tests/junit.gd"],["Publishing","GitHub check and downloadable artifact"]]}
+};
+const HEAD={es:{muchi:["Capa","Herramienta","Qué cubre","Pruebas","Cobertura"],meow:["Job","Qué valida","Bloquea el deploy"],ob:["Área","Cómo","Resultado"],ok:"Cumple",pend:"Pendiente"},en:{muchi:["Layer","Tool","What it covers","Tests","Coverage"],meow:["Job","What it checks","Blocks the deploy"],ob:["Area","How","Result"],ok:"Pass",pend:"Pending"}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+function tables(l){
+  const h=HEAD[l];
+  $("muchiRows").innerHTML=ROWS.muchi[l].map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h.muchi[i]}"${i>=3?' class="n"':''}>${esc(c)}</td>`).join("")}</tr>`).join("");
+  $("meowRows").innerHTML=ROWS.meow[l].map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h.meow[i]}">${esc(c)}</td>`).join("")}</tr>`).join("");
+  $("obRows").innerHTML=ROWS.ob[l].map(([a,b,ok])=>`<tr><td data-l="${h.ob[0]}">${esc(a)}</td><td data-l="${h.ob[1]}">${esc(b)}</td><td data-l="${h.ob[2]}" class="n" style="color:var(${ok?"--green":"--amber"})">${ok?"✓ "+h.ok:h.pend}</td></tr>`).join("");
+  $("kflow").innerHTML=ROWS.kf[l].map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+  $("flow").innerHTML=ROWS.flow[l].map(([a,b])=>`<div><b>${esc(a)}</b><code>${esc(b)}</code></div>`).join("");
+}
+const SEL=".sky small,h1,.lead,.cta a,.fg span,.fg b,.sr,h2,h3,.head .pill,section > .wrap > p,ul.dec li,.junit > .wrap > p,#hago .flow > div,th,footer p";
+const els=[...document.querySelectorAll(SEL)];
+const keys=document.querySelectorAll(".key span");
+for(const el of els)el.dataset.es=el.innerHTML;
+for(const k of keys)k.dataset.es=k.lastChild.textContent;
+const btns=document.querySelectorAll(".lang");
+function setLang(l){
+  window.LANG=l;document.documentElement.lang=l;
+  for(const el of els){const t=EN[norm(el.textContent===undefined?"":(()=>{const d=document.createElement("div");d.innerHTML=el.dataset.es;return d.textContent})())];el.innerHTML=l==="en"&&t!==undefined?t:el.dataset.es}
+  for(const k of keys){const t=EN[norm(k.dataset.es)];k.lastChild.textContent=l==="en"&&t?t:k.dataset.es}
+  for(const b of btns)b.setAttribute("aria-pressed",b.dataset.lang===l);
+  tables(l);window.refreshMode&&window.refreshMode();window.refreshPet&&window.refreshPet();window.redrawMap&&window.redrawMap();
+  try{localStorage.setItem("sophie_lang",l)}catch(e){}
+}
+for(const b of btns)b.addEventListener("click",()=>setLang(b.dataset.lang));
+let saved=null;try{saved=localStorage.getItem("sophie_lang")}catch(e){}
+setLang(saved==="en"?"en":"es");
+}
+</script>
+<script>
+(async()=>{if(!window.claude){document.documentElement.classList.add("cv-on");for(const b of document.querySelectorAll(".cvbtn"))b.addEventListener("click",()=>{const a=document.createElement("a");a.href="cv/sophie-cv-"+b.dataset.cv+".pdf";a.download="Sophie-Foresi-CV-QA-"+b.dataset.cv.toUpperCase()+".pdf";a.click()});return}
+const dl=await window.claude.use("downloads");if(!dl)return;
+document.documentElement.classList.add("cv-on");
+for(const b of document.querySelectorAll(".cvbtn"))b.addEventListener("click",async()=>{
+ const l=b.dataset.cv;try{const r=await fetch("cv/sophie-cv-"+l+".pdf");const blob=await r.blob();
+ await dl.save({filename:"Sophie-Foresi-CV-QA-"+l.toUpperCase()+".pdf",data:blob})}catch(e){if(e&&["unavailable","host_unavailable","not_granted","capability_disabled","capability_removed"].includes(e.code))document.documentElement.classList.remove("cv-on")}});
+})();
+</script>
+</body>
+</html>
